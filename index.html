@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grupo Scout Santa María 236</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Bordó principal y Celeste secundario
+                        bordo: '#881337', // Equivalente a rose-900
+                        bordoHover: '#9f1239',
+                        bordoDark: '#4c0519',
+                        celeste: '#0ea5e9', // Equivalente a sky-500
+                        celesteHover: '#0284c7'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar para la página web */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f5f5f4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #881337;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4c0519;
+        }
+
+        .tab-content {
+            display: none;
+            scroll-margin-top: 4rem;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loader-dot {
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .loader-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loader-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-stone-50 font-sans text-stone-900 pt-16 flex flex-col min-h-screen selection:bg-bordo selection:text-white">
+
+    <nav class="fixed top-0 w-full bg-bordoDark text-white z-50 shadow-lg border-b-2 border-celeste">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo y Título -->
+                <div class="flex items-center space-x-3 cursor-pointer tab-btn" data-target="inicio">
+                    <img src="public/Logo.jpg" alt="Logo Grupo Scout"
+                        class="h-12 w-12 rounded-full border-2 border-celeste bg-white object-cover shadow-sm" />
+                    <span class="font-bold text-lg md:text-xl tracking-wider uppercase hidden sm:block">Santa María
+                        236</span>
+                </div>
+
+                <!-- Menú de escritorio -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-2">
+                        <button data-target="inicio"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 bg-celeste text-white shadow-md transform scale-105">Inicio</button>
+                        <button data-target="nosotros"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Nosotros</button>
+                        <button data-target="ramas"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Ramas</button>
+                        <button data-target="calendario"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Calendario</button>
+                        <button data-target="galeria"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Galería</button>
+                        <button data-target="asistente"
+                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Asistente
+                            AI</button>
+                    </div>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn"
+                        class="inline-flex items-center justify-center p-2 rounded-md text-rose-200 hover:text-white hover:bg-bordo focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil (Oculto por defecto) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-bordoDark border-t border-bordo absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-4 space-y-2 sm:px-3">
+                <button data-target="inicio"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors bg-celeste text-white shadow-md">Inicio</button>
+                <button data-target="nosotros"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Nosotros</button>
+                <button data-target="ramas"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Ramas</button>
+                <button data-target="calendario"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Calendario</button>
+                <button data-target="galeria"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Galería</button>
+                <button data-target="asistente"
+                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Asistente
+                    AI</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT - SECCIONES -->
+    <main class="flex-grow flex flex-col relative z-0">
+
+        <!-- PESTAÑA INICIO -->
+        <section id="inicio" class="tab-content active relative flex-grow min-h-[calc(100vh-4rem)]">
+            <div class="absolute inset-0 overflow-hidden">
+                <div class="absolute inset-0 bg-bordoDark/70 z-10 mix-blend-multiply"></div>
+                <img src="https://images.unsplash.com/photo-1445308394109-4ec2920981b1?auto=format&fit=crop&q=80&w=2000"
+                    alt="Campamento scout" class="w-full h-full object-cover brightness-[0.7]" />
+            </div>
+            <div class="relative z-20 text-center px-4 max-w-4xl mx-auto flex flex-col items-center py-20">
+                <img src="public/Logo.jpg" alt="Logo Grupo Scout"
+                    class="w-40 h-40 md:w-56 md:h-56 rounded-full shadow-2xl border-4 border-white object-cover mb-8" />
+                <h1 class="text-5xl md:text-8xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter">
+                    Grupo Scout <span class="text-celeste">Santa María 236</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-rose-50 mb-10 font-medium drop-shadow-lg max-w-3xl leading-relaxed">
+                    Un espacio para conocer nuestras actividades, ramas y aventuras.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 w-full max-w-5xl">
+                    <button data-target="nosotros" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-celeste hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                        <i data-lucide="heart" class="w-7 h-7"></i>
+                        <span class="font-black">Nosotros</span>
+                    </button>
+                    <button data-target="ramas" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-orange-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                        <span class="font-black">Ramas</span>
+                    </button>
+                    <button data-target="calendario" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-green-600 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                        <i data-lucide="calendar" class="w-7 h-7"></i>
+                        <span class="font-black">Calendario</span>
+                    </button>
+                    <button data-target="galeria" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-sky-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                        <i data-lucide="image" class="w-7 h-7"></i>
+                        <span class="font-black">Galería</span>
+                    </button>
+                    <button data-target="asistente" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-rose-600 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2 col-span-2 md:col-span-1">
+                        <i data-lucide="sparkles" class="w-7 h-7"></i>
+                        <span class="font-black">Asistente AI</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA NOSOTROS -->
+        <section id="nosotros" class="tab-content py-12 md:py-24 px-4 bg-white min-h-[calc(100vh-4rem)]">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black mb-6 text-bordo inline-flex items-center gap-4">
+                    <i data-lucide="heart" class="text-celeste w-10 h-10"></i> Sobre Nuestro Grupo
+                </h2>
+                <div class="w-24 h-1.5 bg-celeste mx-auto mb-10 rounded-full"></div>
+                <p
+                    class="text-xl text-stone-600 mb-8 leading-relaxed font-medium bg-stone-50 p-8 rounded-3xl border border-stone-100 shadow-sm">
+                    Somos una familia scout comprometida con el desarrollo integral de niños y jóvenes.
+                    A través de actividades al aire libre, el trabajo en equipo y el servicio a los demás,
+                    buscamos dejar el mundo en mejores condiciones de cómo lo encontramos, guiados por la Ley y la
+                    Promesa Scout.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mt-16 text-left">
+                    <div
+                        class="bg-stone-50 p-8 rounded-3xl shadow-sm border border-stone-200 hover:border-bordo transition-colors group">
+                        <div
+                            class="bg-rose-100 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-bordo group-hover:text-white transition-colors text-bordo">
+                            <i data-lucide="tent" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-black mb-3 text-bordo">Naturaleza</h3>
+                        <p class="text-stone-600 font-medium">Aprendemos a amar y cuidar el medio ambiente a través de
+                            campamentos y excursiones.</p>
+                    </div>
+                    <div
+                        class="bg-stone-50 p-8 rounded-3xl shadow-sm border border-stone-200 hover:border-celeste transition-colors group">
+                        <div
+                            class="bg-sky-100 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-celeste group-hover:text-white transition-colors text-celeste">
+                            <i data-lucide="users" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-black mb-3 text-bordo">Equipo</h3>
+                        <p class="text-stone-600 font-medium">El sistema de pequeños grupos nos enseña a colaborar,
+                            liderar y respetar a nuestros compañeros.</p>
+                    </div>
+                    <div
+                        class="bg-stone-50 p-8 rounded-3xl shadow-sm border border-stone-200 hover:border-bordo transition-colors group">
+                        <div
+                            class="bg-rose-100 w-20 h-20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-bordo group-hover:text-white transition-colors text-bordo">
+                            <i data-lucide="heart" class="w-10 h-10"></i>
+                        </div>
+                        <h3 class="text-2xl font-black mb-3 text-bordo">Servicio</h3>
+                        <p class="text-stone-600 font-medium">Fomentamos la empatía y la ayuda desinteresada hacia
+                            quienes más lo necesitan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA RAMAS -->
+        <section id="ramas" class="tab-content py-12 md:py-24 px-4 bg-stone-50 min-h-[calc(100vh-4rem)]">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black mb-6 text-bordo">Nuestras Ramas</h2>
+                    <div class="w-24 h-1.5 bg-celeste mx-auto mb-6 rounded-full"></div>
+                    <p class="text-lg text-stone-600 font-medium max-w-2xl mx-auto">
+                        El grupo se divide por edades para adaptar el método educativo a las necesidades y
+                        características de cada etapa de crecimiento.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Castores -->
+                    <div
+                        class="flex flex-col h-full rounded-3xl overflow-hidden border-2 border-orange-500 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] bg-white">
+                        <div
+                            class="bg-orange-500 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-4 border-black/10">
+                            <i data-lucide="users"
+                                class="absolute opacity-20 -right-4 -top-4 w-32 h-32 rotate-12 text-black"></i>
+                            <div
+                                class="bg-white p-5 rounded-full shadow-lg mb-4 z-10 transform transition-transform hover:scale-110">
+                                <i data-lucide="users" class="w-8 h-8 text-orange-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white tracking-wider z-10 uppercase drop-shadow-md">
+                                Castores</h3>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow bg-white">
+                            <span
+                                class="inline-block px-5 py-2 rounded-full text-sm font-black tracking-wide bg-orange-100 text-orange-700 mb-6 self-start shadow-sm border border-black/5">5
+                                a 7 años</span>
+                            <p class="text-stone-700 leading-relaxed text-lg flex-grow font-medium">En la Colonia de
+                                Castores los más pequeños aprenden a compartir, jugar en grupo y descubrir el mundo que
+                                los rodea con alegría.</p>
+                        </div>
+                    </div>
+
+                    <!-- Manada -->
+                    <div
+                        class="flex flex-col h-full rounded-3xl overflow-hidden border-2 border-yellow-400 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] bg-white">
+                        <div
+                            class="bg-yellow-400 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-4 border-black/10">
+                            <i data-lucide="sun"
+                                class="absolute opacity-20 -right-4 -top-4 w-32 h-32 rotate-12 text-black"></i>
+                            <div
+                                class="bg-white p-5 rounded-full shadow-lg mb-4 z-10 transform transition-transform hover:scale-110">
+                                <i data-lucide="sun" class="w-8 h-8 text-yellow-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white tracking-wider z-10 uppercase drop-shadow-md">
+                                Manada</h3>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow bg-white">
+                            <span
+                                class="inline-block px-5 py-2 rounded-full text-sm font-black tracking-wide bg-yellow-100 text-yellow-800 mb-6 self-start shadow-sm border border-black/5">7
+                                a 10 años</span>
+                            <p class="text-stone-700 leading-relaxed text-lg flex-grow font-medium">Jugando en el marco
+                                de "El Libro de las Tierras Vírgenes", los Lobatos y Lobeznas aprenden a trabajar en
+                                equipo y respetar la naturaleza.</p>
+                        </div>
+                    </div>
+
+                    <!-- Unidad Scout -->
+                    <div
+                        class="flex flex-col h-full rounded-3xl overflow-hidden border-2 border-green-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] bg-white">
+                        <div
+                            class="bg-green-600 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-4 border-black/10">
+                            <i data-lucide="compass"
+                                class="absolute opacity-20 -right-4 -top-4 w-32 h-32 rotate-12 text-black"></i>
+                            <div
+                                class="bg-white p-5 rounded-full shadow-lg mb-4 z-10 transform transition-transform hover:scale-110">
+                                <i data-lucide="compass" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white tracking-wider z-10 uppercase drop-shadow-md">
+                                Unidad Scout</h3>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow bg-white">
+                            <span
+                                class="inline-block px-5 py-2 rounded-full text-sm font-black tracking-wide bg-green-100 text-green-800 mb-6 self-start shadow-sm border border-black/5">10
+                                a 14 años</span>
+                            <p class="text-stone-700 leading-relaxed text-lg flex-grow font-medium">La aventura es el
+                                centro. A través del Sistema de Patrullas, los scouts desarrollan liderazgo, autonomía y
+                                habilidades al aire libre.</p>
+                        </div>
+                    </div>
+
+                    <!-- Caminantes -->
+                    <div
+                        class="flex flex-col h-full rounded-3xl overflow-hidden border-2 border-sky-400 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] bg-white">
+                        <div
+                            class="bg-sky-400 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-4 border-black/10">
+                            <i data-lucide="map"
+                                class="absolute opacity-20 -right-4 -top-4 w-32 h-32 rotate-12 text-black"></i>
+                            <div
+                                class="bg-white p-5 rounded-full shadow-lg mb-4 z-10 transform transition-transform hover:scale-110">
+                                <i data-lucide="map" class="w-8 h-8 text-sky-500"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white tracking-wider z-10 uppercase drop-shadow-md">
+                                Caminantes</h3>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow bg-white">
+                            <span
+                                class="inline-block px-5 py-2 rounded-full text-sm font-black tracking-wide bg-sky-100 text-sky-800 mb-6 self-start shadow-sm border border-black/5">14
+                                a 18 años</span>
+                            <p class="text-stone-700 leading-relaxed text-lg flex-grow font-medium">Etapa de
+                                descubrimiento personal. Realizan empresas, marchas y proyectos, forjando su identidad y
+                                vocación de servicio.</p>
+                        </div>
+                    </div>
+
+                    <!-- Rovers -->
+                    <div
+                        class="flex flex-col h-full rounded-3xl overflow-hidden border-2 border-red-600 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,0,0,0.1)] bg-white md:col-span-2 lg:col-span-1 lg:col-start-2">
+                        <div
+                            class="bg-red-600 p-8 flex flex-col items-center justify-center text-center relative overflow-hidden border-b-4 border-black/10">
+                            <i data-lucide="flame"
+                                class="absolute opacity-20 -right-4 -top-4 w-32 h-32 rotate-12 text-black"></i>
+                            <div
+                                class="bg-white p-5 rounded-full shadow-lg mb-4 z-10 transform transition-transform hover:scale-110">
+                                <i data-lucide="flame" class="w-8 h-8 text-red-600"></i>
+                            </div>
+                            <h3 class="text-3xl font-black text-white tracking-wider z-10 uppercase drop-shadow-md">
+                                Rovers</h3>
+                        </div>
+                        <div class="p-8 flex flex-col flex-grow bg-white">
+                            <span
+                                class="inline-block px-5 py-2 rounded-full text-sm font-black tracking-wide bg-red-100 text-red-800 mb-6 self-start shadow-sm border border-black/5">18
+                                a 21 años</span>
+                            <p class="text-stone-700 leading-relaxed text-lg flex-grow font-medium">Toman las riendas de
+                                su propia vida. Su lema es "Servir", realizando proyectos que impactan positivamente en
+                                su comunidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA CALENDARIO -->
+        <section id="calendario" class="tab-content py-12 md:py-24 px-4 bg-white min-h-[calc(100vh-4rem)]">
+            <div class="max-w-5xl mx-auto">
+                <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-4 text-bordo inline-flex items-center gap-4">
+                            <i data-lucide="calendar" class="text-celeste w-10 h-10"></i> Cronograma
+                        </h2>
+                        <div class="w-24 h-1.5 bg-celeste mb-6 rounded-full"></div>
+                        <p class="text-lg text-stone-600 font-medium">Mantente al tanto de nuestras próximas actividades
+                            y los cumpleaños del grupo.</p>
+                    </div>
+                    <div
+                        class="flex gap-4 text-sm font-bold bg-stone-50 p-4 rounded-2xl shadow-sm border border-stone-200">
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-md bg-bordo"></div> Actividades
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-4 h-4 rounded-md bg-celeste"></div> Cumpleaños
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-8 rounded-3xl shadow-xl border border-stone-100">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
+                        <div class="flex items-center space-x-4 bg-stone-100 p-2 rounded-full shadow-sm">
+                            <button id="cal-prev"
+                                class="p-2 hover:bg-white rounded-full text-stone-600 transition-colors"><i
+                                    data-lucide="chevron-left"></i></button>
+                            <h3 id="cal-month-year"
+                                class="text-xl font-bold text-bordo min-w-[150px] text-center uppercase tracking-wide">
+                                Mes Año</h3>
+                            <button id="cal-next"
+                                class="p-2 hover:bg-white rounded-full text-stone-600 transition-colors"><i
+                                    data-lucide="chevron-right"></i></button>
+                        </div>
+                        <button onclick="openModal('modal-calendario')"
+                            class="flex items-center px-6 py-3 bg-celeste text-white rounded-full hover:bg-celesteHover transition-all shadow-md hover:shadow-lg font-bold">
+                            <i data-lucide="plus" class="w-5 h-5 mr-2"></i> Añadir Fecha
+                        </button>
+                    </div>
+
+                    <div
+                        class="grid grid-cols-7 gap-1 sm:gap-4 mb-2 text-center font-bold text-stone-400 text-xs sm:text-sm uppercase tracking-wider">
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mié</div>
+                        <div>Jue</div>
+                        <div>Vie</div>
+                        <div>Sáb</div>
+                        <div>Dom</div>
+                    </div>
+
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2 sm:gap-4">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA GALERÍA -->
+        <section id="galeria" class="tab-content py-12 md:py-24 px-4 bg-stone-50 min-h-[calc(100vh-4rem)]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-4 text-bordo inline-flex items-center gap-4">
+                            <i data-lucide="image" class="text-celeste w-10 h-10"></i> Galería
+                        </h2>
+                        <div class="w-24 h-1.5 bg-celeste mb-6 rounded-full"></div>
+                        <p class="text-stone-600 max-w-2xl text-lg font-medium">Revive los mejores momentos de nuestros
+                            campamentos y ceremonias.</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <span id="account-status" class="text-sm font-bold text-stone-500 text-center sm:text-right"></span>
+                        <button id="account-button" onclick="handleAccountAction()"
+                            class="flex items-center justify-center px-4 py-3 border-2 border-bordo text-bordo rounded-full hover:bg-rose-50 transition-all font-bold whitespace-nowrap">
+                            <i data-lucide="user" class="w-5 h-5 mr-2"></i> Iniciar sesión
+                        </button>
+                        <button onclick="openModal('modal-galeria')"
+                            class="flex items-center justify-center px-6 py-3 bg-celeste text-white rounded-full hover:bg-celesteHover transition-all shadow-md font-bold whitespace-nowrap">
+                        <i data-lucide="upload" class="w-5 h-5 mr-2"></i> Publicar Foto
+                        </button>
+                    </div>
+                </div>
+
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA ASISTENTE AI -->
+        <section id="asistente"
+            class="tab-content py-12 md:py-24 px-4 bg-stone-100 min-h-[calc(100vh-4rem)] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-64 bg-bordo skew-y-3 origin-top-left -z-10"></div>
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-10">
+                    <h2
+                        class="text-4xl md:text-5xl font-black mb-4 text-white inline-flex items-center gap-4 justify-center">
+                        <i data-lucide="sparkles" class="text-celeste w-10 h-10"></i> Asistente Scout
+                    </h2>
+                    <div class="w-24 h-1.5 bg-celeste mx-auto mb-6 rounded-full"></div>
+                    <p class="text-lg text-rose-100 font-medium max-w-2xl mx-auto drop-shadow-md">
+                        ¿Necesitas ideas para la próxima reunión o tienes dudas sobre cabuyería? Pregúntale a nuestro
+                        Jefe Scout Virtual.
+                    </p>
+                </div>
+
+                <div
+                    class="max-w-4xl mx-auto h-[600px] flex flex-col bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
+                    <div class="bg-bordoDark p-4 sm:p-6 text-white flex items-center gap-4 border-b-4 border-celeste">
+                        <div class="bg-white p-3 rounded-full shadow-lg">
+                            <i data-lucide="sparkles" class="text-celeste w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Jefe Scout AI</h3>
+                            <p class="text-rose-200 text-sm">Pregunta sobre juegos, nudos, campamentos y más.</p>
+                        </div>
+                    </div>
+
+                    <div id="chat-messages"
+                        class="flex-grow p-4 sm:p-6 overflow-y-auto bg-stone-50 flex flex-col gap-4">
+                        <!-- Mensaje inicial -->
+                        <div class="flex gap-3 justify-start">
+                            <div
+                                class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-rose-200">
+                                <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
+                            </div>
+                            <div
+                                class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-stone-200 text-stone-700 rounded-tl-sm">
+                                <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">¡Siempre Listo! ⛺
+                                    Soy tu Asistente Scout impulsado por IA. ¿Necesitas ideas para juegos de Manada,
+                                    cómo enseñar un nudo específico, o sugerencias para el menú de campamento?
+                                    ¡Pregúntame!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="chat-form" class="p-4 bg-white border-t border-stone-200 flex gap-2 sm:gap-4">
+                        <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí..."
+                            class="flex-grow p-3 sm:p-4 bg-stone-100 border border-transparent rounded-full focus:ring-2 focus:ring-celeste focus:bg-white outline-none transition-all text-stone-700"
+                            required>
+                        <button type="submit" id="chat-submit"
+                            class="bg-bordo hover:bg-bordoHover text-white p-3 sm:p-4 rounded-full transition-all disabled:opacity-50 flex items-center justify-center shadow-md flex-shrink-0 hover:shadow-lg transform active:scale-95">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-bordoDark text-rose-100 py-16 px-4 border-t-8 border-celeste relative z-10 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <div class="flex items-center space-x-4 mb-6">
+                    <img src="public/Logo.jpg" alt="Logo Grupo Scout"
+                        class="h-16 w-16 rounded-full border-2 border-celeste bg-white object-cover" />
+                    <span class="font-black text-2xl text-white tracking-widest uppercase">Santa María 236</span>
+                </div>
+                <p class="mb-4 font-medium leading-relaxed text-rose-200">Construyendo un mundo mejor a través de la
+                    educación de los jóvenes, siempre listos para servir.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-black text-xl mb-6 flex items-center gap-2"><i data-lucide="map"
+                        class="text-celeste w-5 h-5"></i> Contacto</h4>
+                <div class="space-y-3 font-medium text-rose-200">
+                    <p class="flex items-start gap-2">📍 <span>Sede: Parroquia Santa María</span></p>
+                    <p class="flex items-start gap-2">🕒 <span>Sábados de 15:00 a 20:00 hs</span></p>
+                    <p class="flex items-start gap-2">✉️ <span>https://www.instagram.com/gs.236santamaria/</span></p>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-black text-xl mb-6 flex items-center gap-2"><i data-lucide="flag"
+                        class="text-celeste w-5 h-5"></i> Lemas</h4>
+                <ul class="space-y-3 text-rose-200 font-medium">
+                    <li class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-orange-500"></div> <span
+                            class="text-white font-bold w-24">Castores:</span> Compartir
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-yellow-400"></div> <span
+                            class="text-white font-bold w-24">Manada:</span> Siempre Mejor
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-green-600"></div> <span
+                            class="text-white font-bold w-24">Unidad:</span> Siempre Listos
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-celeste"></div> <span
+                            class="text-white font-bold w-24">Caminantes:</span> Siempre Adelante
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-600"></div> <span
+                            class="text-white font-bold w-24">Rovers:</span> Servir
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-bordo/50 text-center text-sm font-bold text-rose-400">
+            <p>© <span id="current-year"></span> Grupo Scout Santa María 236. Todos los derechos reservados. Creado con
+                ❤️ para el escultismo.</p>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <div id="modal-calendario"
+        class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-stone-50">
+                <h3 class="text-lg font-bold text-bordo">Añadir al Calendario</h3>
+                <button onclick="closeModal('modal-calendario')"
+                    class="text-stone-400 hover:text-bordo transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-5">
+                <form id="form-event" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Título del Evento / Nombre</label>
+                        <input type="text" id="ev-title" required
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all"
+                            placeholder="Ej: Campamento Zonal">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Fecha</label>
+                        <input type="date" id="ev-date" required
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Tipo</label>
+                        <select id="ev-type"
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all font-medium">
+                            <option value="actividad">🏕️ Actividad / Campamento</option>
+                            <option value="cumpleaños">🎂 Cumpleaños</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-bordo text-white rounded-xl font-bold hover:bg-bordoHover transition-colors shadow-lg mt-6">Guardar
+                        Fecha</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-galeria"
+        class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-stone-50">
+                <h3 class="text-lg font-bold text-bordo">Publicar nueva foto</h3>
+                <button onclick="closeModal('modal-galeria')"
+                    class="text-stone-400 hover:text-bordo transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-5">
+                <form id="form-photo" class="space-y-4">
+                    <div
+                        class="border-2 border-dashed border-stone-300 rounded-2xl p-6 text-center hover:bg-stone-50 transition-colors cursor-pointer relative bg-stone-50">
+                        <input type="file" id="ph-file" accept="image/*"
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required />
+                        <div id="ph-preview"
+                            class="hidden relative h-40 w-full rounded-xl overflow-hidden shadow-inner">
+                            <img src="" alt="Preview" class="w-full h-full object-cover" />
+                        </div>
+                        <div id="ph-placeholder" class="flex flex-col items-center text-stone-500">
+                            <i data-lucide="image" class="w-12 h-12 mb-2 text-celeste"></i>
+                            <p class="font-bold text-stone-700">Haz clic para buscar imagen</p>
+                            <p class="text-xs mt-1">Sube imágenes de campamentos</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Descripción de la foto</label>
+                        <input type="text" id="ph-title" required
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all"
+                            placeholder="Ej: Caminata en las sierras, Unidad Scout">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-bordo text-white rounded-xl font-bold hover:bg-bordoHover transition-colors shadow-lg mt-6">Subir
+                        a la Galería</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-usuario"
+        class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-stone-50">
+                <div>
+                    <h3 id="auth-title" class="text-lg font-bold text-bordo">Iniciar sesión</h3>
+                    <p class="text-xs text-stone-500 mt-1">Solo necesitas una cuenta para publicar fotos.</p>
+                </div>
+                <button onclick="closeModal('modal-usuario')" class="text-stone-400 hover:text-bordo transition-colors">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <form id="form-auth" class="space-y-4">
+                    <div id="auth-name-field" class="hidden">
+                        <label class="block text-sm font-bold text-stone-700 mb-1" for="auth-name">Nombre</label>
+                        <input type="text" id="auth-name" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none" placeholder="Tu nombre">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1" for="auth-email">Email</label>
+                        <input type="email" id="auth-email" required class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none" placeholder="tu@email.com">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1" for="auth-password">Contraseña</label>
+                        <input type="password" id="auth-password" required minlength="6" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none" placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <p id="auth-message" class="hidden text-sm font-bold"></p>
+                    <button id="auth-submit" type="submit" class="w-full py-3 bg-bordo text-white rounded-xl font-bold hover:bg-bordoHover transition-colors shadow-lg">Entrar</button>
+                </form>
+                <button id="auth-toggle" type="button" onclick="toggleAuthMode()" class="w-full mt-4 text-sm font-bold text-celeste hover:underline">¿No tienes cuenta? Regístrate</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar Iconos
+        lucide.createIcons();
+        document.getElementById('current-year').innerText = new Date().getFullYear();
+
+        // 1. SISTEMA DE PESTAÑAS (TABS)
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function switchTab(targetId) {
+            // Ocultar todas las pestañas
+            tabContents.forEach(tab => tab.classList.remove('active'));
+            // Mostrar objetivo
+            document.getElementById(targetId).classList.add('active');
+
+            // Actualizar estilos de botones
+            tabBtns.forEach(btn => {
+                if (btn.dataset.target === targetId && btn.tagName === 'BUTTON' && !btn.closest('.tab-content')) {
+                    btn.classList.remove('text-rose-100', 'hover:bg-bordo', 'hover:text-white');
+                    btn.classList.add('bg-celeste', 'text-white', 'shadow-md', 'transform', 'scale-105');
+                } else if (btn.tagName === 'BUTTON' && !btn.closest('.tab-content')) {
+                    btn.classList.add('text-rose-100', 'hover:bg-bordo', 'hover:text-white');
+                    btn.classList.remove('bg-celeste', 'text-white', 'shadow-md', 'transform', 'scale-105');
+                }
+            });
+
+            // Cerrar menu movil si esta abierto
+            mobileMenu.classList.add('hidden');
+            document.getElementById(targetId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.target));
+        });
+
+        // 2. MODALES
+        function openModal(id) {
+            if (id === 'modal-galeria' && !currentUser) {
+                authMode = 'login';
+                updateAuthModal();
+                document.getElementById('auth-message').innerText = 'Inicia sesión para publicar una foto.';
+                document.getElementById('auth-message').className = 'text-sm font-bold text-bordo';
+                openModal('modal-usuario');
+                return;
+            }
+            document.getElementById(id).classList.remove('hidden');
+            document.getElementById(id).classList.add('flex');
+            lucide.createIcons();
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+            document.getElementById(id).classList.remove('flex');
+        }
+
+        // 2.1. CUENTAS LOCALES (demostración sin servidor)
+        let authMode = 'login';
+        let currentUser = JSON.parse(localStorage.getItem('scoutCurrentUser') || 'null');
+
+        function updateAuthModal() {
+            const registering = authMode === 'register';
+            document.getElementById('auth-title').innerText = registering ? 'Crear cuenta' : 'Iniciar sesión';
+            document.getElementById('auth-name-field').classList.toggle('hidden', !registering);
+            document.getElementById('auth-name').required = registering;
+            document.getElementById('auth-submit').innerText = registering ? 'Registrarme' : 'Entrar';
+            document.getElementById('auth-toggle').innerText = registering ? '¿Ya tienes cuenta? Inicia sesión' : '¿No tienes cuenta? Regístrate';
+            document.getElementById('auth-message').className = 'hidden text-sm font-bold';
+        }
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'register' : 'login';
+            document.getElementById('form-auth').reset();
+            updateAuthModal();
+        }
+
+        function showAccountStatus() {
+            const status = document.getElementById('account-status');
+            const button = document.getElementById('account-button');
+            if (currentUser) {
+                status.innerText = `Hola, ${currentUser.name}`;
+                button.innerHTML = '<i data-lucide="log-out" class="w-5 h-5 mr-2"></i> Cerrar sesión';
+            } else {
+                status.innerText = '';
+                button.innerHTML = '<i data-lucide="user" class="w-5 h-5 mr-2"></i> Iniciar sesión';
+            }
+            lucide.createIcons();
+        }
+
+        function handleAccountAction() {
+            if (currentUser) {
+                currentUser = null;
+                localStorage.removeItem('scoutCurrentUser');
+                showAccountStatus();
+                return;
+            }
+            authMode = 'login';
+            updateAuthModal();
+            openModal('modal-usuario');
+        }
+
+        document.getElementById('form-auth').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim().toLowerCase();
+            const password = document.getElementById('auth-password').value;
+            const users = JSON.parse(localStorage.getItem('scoutUsers') || '[]');
+            const message = document.getElementById('auth-message');
+
+            if (authMode === 'register') {
+                if (users.some(user => user.email === email)) {
+                    message.innerText = 'Ese email ya está registrado.';
+                    message.className = 'text-sm font-bold text-red-600';
+                    return;
+                }
+                const user = { name: document.getElementById('auth-name').value.trim(), email, password };
+                users.push(user);
+                localStorage.setItem('scoutUsers', JSON.stringify(users));
+                currentUser = { name: user.name, email: user.email };
+            } else {
+                const user = users.find(item => item.email === email && item.password === password);
+                if (!user) {
+                    message.innerText = 'Email o contraseña incorrectos.';
+                    message.className = 'text-sm font-bold text-red-600';
+                    return;
+                }
+                currentUser = { name: user.name, email: user.email };
+            }
+
+            localStorage.setItem('scoutCurrentUser', JSON.stringify(currentUser));
+            showAccountStatus();
+            closeModal('modal-usuario');
+        });
+
+        // 3. CALENDARIO
+        let events = [
+            { id: 1, date: new Date(new Date().getFullYear(), new Date().getMonth(), 15).toISOString().split('T')[0], title: 'Campamento de Invierno', type: 'actividad' },
+            { id: 2, date: new Date(new Date().getFullYear(), new Date().getMonth(), 22).toISOString().split('T')[0], title: 'Cumpleaños Akela', type: 'cumpleaños' }
+        ];
+        let currentDate = new Date();
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            document.getElementById('cal-month-year').innerText = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+
+            const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
+            const startingDay = firstDay === 0 ? 6 : firstDay - 1; // Ajustar a Lunes
+
+            // Espacios vacios
+            for (let i = 0; i < startingDay; i++) {
+                grid.innerHTML += `<div class="p-2 border border-transparent"></div>`;
+            }
+
+            // Dias
+            const todayStr = new Date().toISOString().split('T')[0];
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateString = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dayEvents = events.filter(e => e.date === dateString);
+
+                const isToday = todayStr === dateString;
+
+                let eventsHtml = dayEvents.map(evt => `
+                    <div class="text-[10px] sm:text-xs px-1.5 py-0.5 rounded-md truncate font-bold text-white shadow-sm ${evt.type === 'cumpleaños' ? 'bg-celeste' : 'bg-bordo'}" title="${evt.title}">
+                        ${evt.type === 'cumpleaños' ? '🎂 ' : ''}${evt.title}
+                    </div>
+                `).join('');
+
+                grid.innerHTML += `
+                    <div class="min-h-[80px] p-1 sm:p-2 border border-stone-200 rounded-lg bg-white relative transition-all hover:shadow-md ${isToday ? 'ring-2 ring-bordo bg-rose-50' : ''}">
+                        <span class="text-xs sm:text-sm font-bold ${isToday ? 'text-bordo' : 'text-stone-600'}">${d}</span>
+                        <div class="mt-1 flex flex-col gap-1">${eventsHtml}</div>
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById('cal-prev').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); });
+        document.getElementById('cal-next').addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
+
+        document.getElementById('form-event').addEventListener('submit', (e) => {
+            e.preventDefault();
+            events.push({
+                id: Date.now(),
+                title: document.getElementById('ev-title').value,
+                date: document.getElementById('ev-date').value,
+                type: document.getElementById('ev-type').value
+            });
+            closeModal('modal-calendario');
+            e.target.reset();
+            renderCalendar();
+        });
+
+        // 4. GALERÍA
+        let photos = [
+            { id: 1, url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=800', title: 'Fogón de cierre 2025' },
+            { id: 2, url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=800', title: 'Caminata en las sierras' }
+        ];
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = photos.map(item => `
+                <div class="group relative rounded-3xl overflow-hidden shadow-lg aspect-square bg-stone-200 border border-stone-200">
+                    <img src="${item.url}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-bordoDark/90 via-bordoDark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                        <div class="p-6 text-white w-full">
+                            <h4 class="text-xl font-bold border-l-4 border-celeste pl-3">${item.title}</h4>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Preview de la imagen
+        let tempPhotoUrl = null;
+        document.getElementById('ph-file').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                tempPhotoUrl = URL.createObjectURL(file);
+                document.getElementById('ph-preview').classList.remove('hidden');
+                document.getElementById('ph-preview').querySelector('img').src = tempPhotoUrl;
+                document.getElementById('ph-placeholder').classList.add('hidden');
+            }
+        });
+
+        document.getElementById('form-photo').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (tempPhotoUrl) {
+                photos.unshift({
+                    id: Date.now(),
+                    url: tempPhotoUrl,
+                    title: document.getElementById('ph-title').value
+                });
+                closeModal('modal-galeria');
+                e.target.reset();
+                document.getElementById('ph-preview').classList.add('hidden');
+                document.getElementById('ph-placeholder').classList.remove('hidden');
+                tempPhotoUrl = null;
+                renderGallery();
+            }
+        });
+
+        // 5. ASISTENTE AI (GEMINI)
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatSubmit = document.getElementById('chat-submit');
+        let chatHistory = []; // Para mandar a la API si se quisiera historial, aca solo enviamos actual
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Mostrar user msg
+            chatMessages.innerHTML += `
+                <div class="flex gap-3 justify-end">
+                    <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-celeste text-white rounded-tr-sm">
+                        <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">${text}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-sky-200">
+                        <i data-lucide="user" class="text-celeste w-4 h-4"></i>
+                    </div>
+                </div>
+            `;
+
+            chatInput.value = '';
+            chatInput.disabled = true;
+            chatSubmit.disabled = true;
+            lucide.createIcons();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Mostrar loader
+            const loaderId = 'loader-' + Date.now();
+            chatMessages.innerHTML += `
+                <div id="${loaderId}" class="flex gap-3 justify-start">
+                    <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 shadow-sm border border-rose-200">
+                        <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm p-4 shadow-sm flex items-center gap-2 h-[56px]">
+                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
+                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
+                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const systemPrompt = "Actúa como un Jefe Scout experto. Tu objetivo es ayudar con ideas de actividades, juegos por ramas, técnicas de campismo y consejos. Usa terminología scout.";
+                const apiKey = ""; // Canvas inyectará la API Key si está disponible. De lo contrario, dejar vacío.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ role: 'user', parts: [{ text: text }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("API falló");
+
+                const result = await response.json();
+                const botText = result.candidates[0].content.parts[0].text;
+
+                document.getElementById(loaderId).remove();
+
+                chatMessages.innerHTML += `
+                    <div class="flex gap-3 justify-start">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-rose-200">
+                            <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
+                        </div>
+                        <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-stone-200 text-stone-700 rounded-tl-sm">
+                            <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">${botText}</p>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error(error);
+                document.getElementById(loaderId).remove();
+                chatMessages.innerHTML += `
+                    <div class="flex gap-3 justify-start">
+                        <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-red-200">
+                            <i data-lucide="bot" class="text-red-700 w-4 h-4"></i>
+                        </div>
+                        <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-red-200 text-red-700 rounded-tl-sm">
+                            <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">Lo siento, parece que hay tormenta y perdimos la conexión de radio. Intenta preguntar de nuevo.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            chatInput.disabled = false;
+            chatSubmit.disabled = false;
+            chatInput.focus();
+            lucide.createIcons();
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+
+        // Inicializar componentes
+        renderCalendar();
+        renderGallery();
+        showAccountStatus();
+    </script>
+</body>
+
+</html>

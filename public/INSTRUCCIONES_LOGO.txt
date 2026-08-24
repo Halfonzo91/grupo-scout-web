@@ -1,0 +1,1 @@
+Pega tu archivo 'Logo.jpg' en esta misma carpeta para que se muestre en la web.
