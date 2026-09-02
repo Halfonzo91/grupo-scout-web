@@ -3,7 +3,8 @@ import {
   Menu, X, Calendar as CalendarIcon, Image as ImageIcon, 
   Map, Users, Flame, Tent, Compass, Sun, Plus, Heart, 
   Cake, Flag, ChevronLeft, ChevronRight, Upload,
-  Sparkles, Send, Bot, User
+  Sparkles, Send, Bot, User, Folder, FolderPlus,
+  FolderOpen, FileImage, ChevronDown
 } from 'lucide-react';
 
 const ramasData = [
@@ -71,9 +72,61 @@ const initialEvents = [
 ];
 
 const initialGallery = [
-  { id: 1, url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=800', title: 'Fogón de cierre' },
-  { id: 2, url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=800', title: 'Caminata en las sierras' },
-  { id: 3, url: 'https://images.unsplash.com/photo-1533588147895-c15c829e0617?auto=format&fit=crop&q=80&w=800', title: 'Armado de carpas Unidad' }
+  {
+    id: 'general',
+    name: 'Fotos Generales',
+    color: 'bg-blue-500',
+    items: [
+      { id: 1, url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=800', title: 'Fogón de cierre' },
+      { id: 2, url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=800', title: 'Caminata en las sierras' },
+      { id: 3, url: 'https://images.unsplash.com/photo-1533588147895-c15c829e0617?auto=format&fit=crop&q=80&w=800', title: 'Armado de carpas Unidad' }
+    ]
+  },
+  {
+    id: 'castores',
+    name: 'Castores',
+    color: 'bg-orange-500',
+    items: [
+      { id: 11, url: 'https://images.unsplash.com/photo-1517486808906-6ca8b3d59d97?auto=format&fit=crop&q=80&w=800', title: 'Juegos de cooperación' },
+      { id: 12, url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', title: 'Taller de manualidades' }
+    ]
+  },
+  {
+    id: 'manada',
+    name: 'Manada',
+    color: 'bg-yellow-500',
+    items: [
+      { id: 21, url: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=800', title: 'Campamento de lobatos' },
+      { id: 22, url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&q=80&w=800', title: 'Exploración del bosque' }
+    ]
+  },
+  {
+    id: 'unidad',
+    name: 'Unidad',
+    color: 'bg-green-500',
+    items: [
+      { id: 31, url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800', title: 'Salida nocturna' },
+      { id: 32, url: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=800', title: 'Patrulla y orientación' }
+    ]
+  },
+  {
+    id: 'caminantes',
+    name: 'Caminantes',
+    color: 'bg-sky-500',
+    items: [
+      { id: 41, url: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&q=80&w=800', title: 'Marcha de senderismo' },
+      { id: 42, url: 'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&q=80&w=800', title: 'Taller de habilidades' }
+    ]
+  },
+  {
+    id: 'rovers',
+    name: 'Rovers',
+    color: 'bg-red-500',
+    items: [
+      { id: 51, url: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=800', title: 'Proyecto comunitario' },
+      { id: 52, url: 'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=800', title: 'Servicio y trabajo en equipo' }
+    ]
+  }
 ];
 
 const Navbar = ({ activeSection, setActiveSection }) => {
@@ -447,58 +500,297 @@ export default function App() {
   };
 
   const GallerySection = () => {
-    const [newPhoto, setNewPhoto] = useState({ fileUrl: null, title: '' });
+    const [selectedFolderId, setSelectedFolderId] = useState('general');
+    const [newPhoto, setNewPhoto] = useState({ fileUrl: null, title: '', folderId: 'general' });
+    const [newFolderName, setNewFolderName] = useState('');
+    const [newFolderColor, setNewFolderColor] = useState('bg-blue-500');
+    const [isNewFolderModalOpen, setIsNewFolderModalOpen] = useState(false);
+    const [isPublishMenuOpen, setIsPublishMenuOpen] = useState(false);
+    const [previewImage, setPreviewImage] = useState(null);
+    const [moveTargetFolderId, setMoveTargetFolderId] = useState('general');
+
+    const selectedFolder = gallery.find(folder => folder.id === selectedFolderId) || gallery[0];
+    const totalPhotos = gallery.reduce((total, folder) => total + folder.items.length, 0);
+
+    useEffect(() => {
+      setNewPhoto(prev => ({ ...prev, folderId: selectedFolderId }));
+    }, [selectedFolderId]);
+
+    useEffect(() => {
+      if (previewImage) {
+        setMoveTargetFolderId(previewImage.folderId || selectedFolderId);
+      }
+    }, [previewImage, selectedFolderId]);
+
+    const openPublishOption = (type) => {
+      setIsPublishMenuOpen(false);
+      if (type === 'folder') {
+        setIsNewFolderModalOpen(true);
+      } else {
+        setIsPhotoModalOpen(true);
+      }
+    };
 
     const handlePhotoChange = (e) => {
       const file = e.target.files[0];
       if (file) {
         const url = URL.createObjectURL(file);
-        setNewPhoto({ ...newPhoto, fileUrl: url });
+        setNewPhoto(prev => ({ ...prev, fileUrl: url }));
       }
     };
 
     const handleAddPhoto = (e) => {
       e.preventDefault();
-      if (newPhoto.fileUrl && newPhoto.title) {
-        setGallery([{ id: Date.now(), url: newPhoto.fileUrl, title: newPhoto.title }, ...gallery]);
-        setIsPhotoModalOpen(false);
-        setNewPhoto({ fileUrl: null, title: '' });
+      if (!newPhoto.fileUrl || !newPhoto.title.trim()) return;
+
+      const targetFolderId = newPhoto.folderId || selectedFolderId;
+
+      setGallery(prevGallery =>
+        prevGallery.map(folder =>
+          folder.id === targetFolderId
+            ? {
+                ...folder,
+                items: [{ id: Date.now(), url: newPhoto.fileUrl, title: newPhoto.title.trim() }, ...folder.items]
+              }
+            : folder
+        )
+      );
+
+      setSelectedFolderId(targetFolderId);
+      setIsPhotoModalOpen(false);
+      setNewPhoto({ fileUrl: null, title: '', folderId: targetFolderId });
+    };
+
+    const handleCreateFolder = (e) => {
+      e.preventDefault();
+      const cleanedName = newFolderName.trim();
+      if (!cleanedName) return;
+
+      const newFolder = {
+        id: `folder-${Date.now()}`,
+        name: cleanedName,
+        color: newFolderColor,
+        items: []
+      };
+
+      setGallery(prevGallery => [...prevGallery, newFolder]);
+      setSelectedFolderId(newFolder.id);
+      setIsNewFolderModalOpen(false);
+      setNewFolderName('');
+      setNewFolderColor('bg-blue-500');
+    };
+
+    const handleMovePhoto = () => {
+      if (!previewImage || !moveTargetFolderId) return;
+
+      if (previewImage.folderId === moveTargetFolderId) {
+        setPreviewImage(null);
+        return;
       }
+
+      setGallery(prevGallery => {
+        const updated = prevGallery.map(folder => {
+          if (folder.id === previewImage.folderId) {
+            return {
+              ...folder,
+              items: folder.items.filter(item => item.id !== previewImage.id)
+            };
+          }
+
+          if (folder.id === moveTargetFolderId) {
+            return {
+              ...folder,
+              items: [{ ...previewImage, id: Date.now() }, ...folder.items]
+            };
+          }
+
+          return folder;
+        });
+
+        return updated;
+      });
+
+      setPreviewImage(null);
+      setMoveTargetFolderId(selectedFolderId);
     };
 
     return (
       <div className="space-y-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-          <p className="text-stone-600 max-w-2xl text-lg">
-            Revive los mejores momentos de nuestros campamentos, ceremonias y actividades semanales.
-          </p>
-          <button 
-            onClick={() => setIsPhotoModalOpen(true)}
-            className="flex items-center px-6 py-3 bg-sky-500 text-white rounded-full hover:bg-sky-600 transition-all shadow-md font-bold whitespace-nowrap"
-          >
-            <Upload size={20} className="mr-2" /> Publicar Foto
-          </button>
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-8">
+          <div>
+            <p className="text-sm uppercase tracking-[0.2em] font-black text-sky-600">Mi unidad</p>
+            <h3 className="text-3xl font-black text-rose-900 mt-2">Google Drive Scout</h3>
+            <p className="text-stone-600 max-w-2xl text-lg mt-2">
+              Organiza recuerdos del grupo por ramas, actividades y una galería general con estilo de Drive.
+            </p>
+          </div>
+
+          <div className="relative">
+            <button
+              onClick={() => setIsPublishMenuOpen(!isPublishMenuOpen)}
+              className="flex items-center px-6 py-3 bg-sky-500 text-white rounded-full hover:bg-sky-600 transition-all shadow-md font-bold whitespace-nowrap"
+            >
+              <Upload size={20} className="mr-2" /> Publicar <ChevronDown size={18} className="ml-2" />
+            </button>
+
+            {isPublishMenuOpen && (
+              <div className="absolute right-0 mt-3 w-64 rounded-2xl border border-stone-200 bg-white shadow-[0_20px_40px_rgba(0,0,0,0.12)] overflow-hidden z-20">
+                <button
+                  type="button"
+                  onClick={() => openPublishOption('photo')}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-stone-700 hover:bg-sky-50 transition-colors border-b border-stone-100"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+                    <ImageIcon size={18} />
+                  </div>
+                  <div>
+                    <p className="font-black text-stone-800">Publicar foto</p>
+                    <p className="text-xs text-stone-500">Sube una imagen</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openPublishOption('folder')}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left text-stone-700 hover:bg-rose-50 transition-colors"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+                    <FolderPlus size={18} />
+                  </div>
+                  <div>
+                    <p className="font-black text-stone-800">Publicar carpeta</p>
+                    <p className="text-xs text-stone-500">Crea una sección</p>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {gallery.map(item => (
-            <div key={item.id} className="group relative rounded-3xl overflow-hidden shadow-lg aspect-square bg-stone-200 border border-stone-200">
-              <img src={item.url} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-              <div className="absolute inset-0 bg-gradient-to-t from-rose-950/90 via-rose-900/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                <div className="p-6 text-white w-full">
-                  <h4 className="text-xl font-bold border-l-4 border-sky-500 pl-3">{item.title}</h4>
-                </div>
+        <div className="bg-white rounded-[28px] border border-stone-200 shadow-[0_20px_60px_rgba(0,0,0,0.05)] p-4 sm:p-6">
+          <div className="flex items-center justify-between flex-wrap gap-4 border-b border-stone-200 pb-5 mb-6">
+            <div className="flex items-center gap-3">
+              <div className="bg-sky-100 rounded-2xl p-3 text-sky-600">
+                <FolderOpen size={20} />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.2em] text-stone-500 font-bold">Carpeta actual</p>
+                <h3 className="text-xl font-black text-rose-900">{selectedFolder?.name}</h3>
               </div>
             </div>
-          ))}
+            <div className="flex items-center gap-4 text-sm font-bold text-stone-600">
+              <span className="bg-stone-100 rounded-full px-3 py-1.5">{gallery.length} carpetas</span>
+              <span className="bg-stone-100 rounded-full px-3 py-1.5">{totalPhotos} fotos</span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
+            {gallery.map(folder => (
+              <button
+                key={folder.id}
+                onClick={() => setSelectedFolderId(folder.id)}
+                className={`group relative rounded-3xl border-2 p-5 text-left transition-all duration-200 ${
+                  selectedFolderId === folder.id
+                    ? 'border-sky-400 bg-sky-50 shadow-lg'
+                    : 'border-stone-200 bg-stone-50 hover:border-stone-300 hover:bg-white'
+                }`}
+              >
+                <div className={`flex h-16 w-16 items-center justify-center rounded-2xl ${folder.color} text-white shadow-sm`}>
+                  <Folder size={30} />
+                </div>
+                <div className="mt-5">
+                  <p className="font-black text-stone-800 truncate text-lg">{folder.name}</p>
+                  <p className="text-xs text-stone-500 mt-2 uppercase tracking-[0.18em] font-bold">{folder.items.length} archivos</p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 border-t border-stone-200 pt-6">
+            <div className="mb-5 flex items-center justify-between">
+              <h4 className="text-lg font-black text-rose-900">Archivos en {selectedFolder?.name}</h4>
+              <span className="text-sm font-bold text-stone-500">{selectedFolder?.items.length || 0} archivos</span>
+            </div>
+
+            {selectedFolder?.items.length ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                {selectedFolder.items.map(item => (
+                  <div key={item.id} className="group relative rounded-2xl overflow-hidden shadow-md bg-stone-100 border border-stone-200 cursor-pointer" onClick={() => setPreviewImage({ ...item, folderId: selectedFolder.id })}>
+                    <div className="aspect-square overflow-hidden">
+                      <img src={item.url} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                    </div>
+                    <div className="p-3">
+                      <div className="flex items-center gap-2 text-stone-600 mb-2">
+                        <FileImage size={16} className="text-sky-500" />
+                        <span className="text-[11px] uppercase tracking-[0.18em] font-bold">Foto</span>
+                      </div>
+                      <h5 className="font-bold text-stone-800 truncate">{item.title}</h5>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="border-2 border-dashed border-stone-200 rounded-3xl bg-stone-50 p-10 text-center">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 text-sky-600">
+                  <ImageIcon size={28} />
+                </div>
+                <h5 className="text-xl font-black text-rose-900">Esta carpeta está vacía</h5>
+                <p className="mt-2 text-stone-500">Sube la primera foto para comenzar a guardar los recuerdos de esta rama.</p>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Modal Publicar Foto */}
-        <Modal isOpen={isPhotoModalOpen} onClose={() => { setIsPhotoModalOpen(false); setNewPhoto({ fileUrl: null, title: ''}); }} title="Publicar nueva foto">
+        <Modal isOpen={isNewFolderModalOpen} onClose={() => { setIsNewFolderModalOpen(false); setNewFolderName(''); setNewFolderColor('bg-blue-500'); }} title="Publicar carpeta">
+          <form onSubmit={handleCreateFolder} className="space-y-4">
+            <div>
+              <label className="block text-sm font-bold text-stone-700 mb-1">Nombre de la carpeta</label>
+              <input
+                type="text"
+                required
+                value={newFolderName}
+                onChange={e => setNewFolderName(e.target.value)}
+                className="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition-all"
+                placeholder="Ej: Rovers, Actividades generales"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-bold text-stone-700 mb-1">Color</label>
+              <div className="flex flex-wrap gap-2">
+                {['bg-blue-500', 'bg-orange-500', 'bg-yellow-500', 'bg-green-500', 'bg-sky-500', 'bg-red-500', 'bg-violet-500', 'bg-rose-500'].map(color => (
+                  <button
+                    key={color}
+                    type="button"
+                    onClick={() => setNewFolderColor(color)}
+                    className={`h-10 w-10 rounded-full border-4 ${color} ${newFolderColor === color ? 'border-stone-900' : 'border-white'} shadow-sm`}
+                    aria-label={`Color ${color}`}
+                  />
+                ))}
+              </div>
+            </div>
+            <button type="submit" className="w-full py-3 bg-rose-900 text-white rounded-xl font-bold hover:bg-rose-800 transition-colors shadow-lg mt-6">
+              Crear carpeta
+            </button>
+          </form>
+        </Modal>
+
+        <Modal isOpen={isPhotoModalOpen} onClose={() => { setIsPhotoModalOpen(false); setNewPhoto({ fileUrl: null, title: '', folderId: selectedFolderId }); }} title="Publicar foto">
           <form onSubmit={handleAddPhoto} className="space-y-4">
+            <div>
+              <label className="block text-sm font-bold text-stone-700 mb-1">Carpeta de destino</label>
+              <select
+                value={newPhoto.folderId}
+                onChange={e => setNewPhoto(prev => ({ ...prev, folderId: e.target.value }))}
+                className="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition-all font-medium"
+              >
+                {gallery.map(folder => (
+                  <option key={folder.id} value={folder.id}>{folder.name}</option>
+                ))}
+              </select>
+            </div>
             <div className="border-2 border-dashed border-stone-300 rounded-2xl p-6 text-center hover:bg-stone-50 transition-colors cursor-pointer relative bg-stone-50">
-              <input 
-                type="file" 
+              <input
+                type="file"
                 accept="image/*"
                 onChange={handlePhotoChange}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
@@ -506,7 +798,7 @@ export default function App() {
               />
               {newPhoto.fileUrl ? (
                 <div className="relative h-40 w-full rounded-xl overflow-hidden shadow-inner">
-                   <img src={newPhoto.fileUrl} alt="Preview" className="w-full h-full object-cover" />
+                  <img src={newPhoto.fileUrl} alt="Preview" className="w-full h-full object-cover" />
                 </div>
               ) : (
                 <div className="flex flex-col items-center text-stone-500">
@@ -518,18 +810,50 @@ export default function App() {
             </div>
             <div>
               <label className="block text-sm font-bold text-stone-700 mb-1">Descripción de la foto</label>
-              <input 
-                type="text" required
+              <input
+                type="text"
+                required
                 value={newPhoto.title}
-                onChange={e => setNewPhoto({...newPhoto, title: e.target.value})}
+                onChange={e => setNewPhoto(prev => ({ ...prev, title: e.target.value }))}
                 className="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition-all"
                 placeholder="Ej: Caminata en las sierras, Unidad Scout"
               />
             </div>
             <button type="submit" className="w-full py-3 bg-rose-900 text-white rounded-xl font-bold hover:bg-rose-800 transition-colors shadow-lg mt-6">
-              Subir a la Galería
+              Subir a la carpeta
             </button>
           </form>
+        </Modal>
+
+        <Modal isOpen={Boolean(previewImage)} onClose={() => setPreviewImage(null)} title={previewImage?.title || 'Vista previa'}>
+          {previewImage && (
+            <div className="space-y-4">
+              <div className="overflow-hidden rounded-2xl border border-stone-200 bg-stone-100">
+                <img src={previewImage.url} alt={previewImage.title} className="w-full h-80 object-cover" />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold text-stone-700 mb-1">Mover a otra carpeta</label>
+                <select
+                  value={moveTargetFolderId}
+                  onChange={e => setMoveTargetFolderId(e.target.value)}
+                  className="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none transition-all font-medium"
+                >
+                  {gallery.map(folder => (
+                    <option key={folder.id} value={folder.id}>{folder.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleMovePhoto}
+                className="w-full py-3 bg-sky-500 text-white rounded-xl font-bold hover:bg-sky-600 transition-colors shadow-lg"
+              >
+                Mover foto
+              </button>
+            </div>
+          )}
         </Modal>
       </div>
     );

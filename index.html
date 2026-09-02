@@ -78,6 +78,433 @@
             animation-delay: -0.16s;
         }
 
+        .gallery-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid #e7e5e4;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            letter-spacing: -0.06em;
+            line-height: 0.95;
+        }
+
+        .hero-cta-btn {
+            min-height: 118px;
+            border-radius: 1.2rem;
+            padding: 1rem 0.85rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        .hero-cta-btn i {
+            width: 1.7rem;
+            height: 1.7rem;
+        }
+
+        .gallery-toolbar-left,
+        .gallery-toolbar-right,
+        .gallery-filter-bar,
+        .gallery-secondary-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-pill,
+        .drive-action-btn,
+        .secondary-btn,
+        .gallery-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: 9999px;
+            background: #f5f5f4;
+            color: #292524;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid #e7e5e4;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .toolbar-pill.active,
+        .gallery-filter-btn.active,
+        .secondary-btn.primary {
+            background: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .toolbar-pill:hover,
+        .drive-action-btn:hover,
+        .secondary-btn:hover,
+        .gallery-filter-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+            border-color: #d6d3d1;
+        }
+
+        .gallery-filter-bar {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e7e5e4;
+        }
+
+        .gallery-secondary-row {
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .drive-action-btn {
+            background: #fff;
+        }
+
+        .drive-action-btn.primary,
+        .secondary-btn.primary {
+            background: #0ea5e9;
+            border-color: #0ea5e9;
+            color: #fff;
+        }
+
+        .drive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+
+        .drive-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .drive-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-radius: 1.1rem;
+            overflow: hidden;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+            position: relative;
+        }
+
+        .drive-folder {
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+            border-color: #bfdbfe;
+        }
+
+        .folder-thumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(59,130,246,0.14), rgba(96,165,250,0.22));
+            height: 170px;
+            color: #1d4ed8;
+        }
+
+        .folder-thumb i {
+            width: 48px;
+            height: 48px;
+        }
+
+        .drive-card.selected {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+        }
+
+        .drive-card:hover {
+            transform: translateY(-2px);
+            border-color: #d6d3d1;
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .drive-thumb {
+            position: relative;
+            height: 170px;
+            background: linear-gradient(135deg, #f5f5f4, #e7e5e4);
+            overflow: hidden;
+        }
+
+        .drive-card.list-view-card {
+            display: flex;
+            align-items: center;
+            min-height: 92px;
+        }
+
+        .drive-card.list-view-card .drive-thumb {
+            height: 92px;
+            width: 140px;
+            flex-shrink: 0;
+        }
+
+        .drive-card.list-view-card .drive-meta {
+            width: 100%;
+            padding: 1rem 1.1rem;
+        }
+
+        .drive-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .drive-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.12), transparent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .drive-card:hover .drive-overlay {
+            opacity: 1;
+        }
+
+        .drive-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .drive-card:hover .drive-actions {
+            opacity: 1;
+        }
+
+        .drive-card.selected .drive-actions {
+            opacity: 1;
+        }
+
+        .drive-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.9);
+            color: #4c0519;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+        }
+
+        .drive-btn:hover {
+            transform: scale(1.06);
+            background: white;
+        }
+
+        .drive-select {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 6px;
+            border: 2px solid rgba(255,255,255,0.85);
+            background: rgba(15, 23, 42, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.2s ease;
+        }
+
+        .drive-card.selected .drive-select {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .drive-card.selected .drive-select::after {
+            content: "✓";
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 900;
+        }
+
+        .drive-badge {
+            position: absolute;
+            left: 10px;
+            bottom: 10px;
+            padding: 0.35rem 0.6rem;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.72);
+            color: white;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .drive-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.85rem 0.85rem 0.95rem;
+        }
+
+        .drive-name-wrap {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .drive-name {
+            color: #1c1917;
+            font-size: 0.92rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .drive-sub {
+            margin-top: 0.15rem;
+            color: #78716c;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .drive-more {
+            width: 30px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: #78716c;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .drive-more:hover {
+            background: #f5f5f4;
+        }
+
+        .bulk-actions {
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 0.9rem;
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        .bulk-actions.visible {
+            display: flex;
+        }
+
+        .image-preview-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background: rgba(12, 16, 20, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .image-preview-modal.visible {
+            display: flex;
+        }
+
+        .image-preview-panel {
+            position: relative;
+            width: min(95vw, 1200px);
+            height: min(92vh, 860px);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-preview-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent);
+            z-index: 2;
+        }
+
+        .image-preview-title {
+            color: white;
+            font-weight: 800;
+            max-width: 70%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .image-preview-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .image-preview-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0f172a;
+        }
+
+        .image-preview-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+}
+
+        .admin-only {
+            display: none;
+        }
+
+        .admin-only.visible {
+            display: inline-flex;
+        }
+
+        .user-only {
+            display: inline-flex;
+        }
+
         @keyframes bounce {
 
             0%,
@@ -120,9 +547,6 @@
                             class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Calendario</button>
                         <button data-target="galeria"
                             class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Galería</button>
-                        <button data-target="asistente"
-                            class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 text-rose-100 hover:bg-bordo hover:text-white">Asistente
-                            AI</button>
                     </div>
                 </div>
 
@@ -149,9 +573,6 @@
                     class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Calendario</button>
                 <button data-target="galeria"
                     class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Galería</button>
-                <button data-target="asistente"
-                    class="tab-btn block w-full text-left px-4 py-3 rounded-xl text-base font-bold transition-colors text-rose-100 hover:bg-bordo hover:text-white">Asistente
-                    AI</button>
             </div>
         </div>
     </nav>
@@ -166,35 +587,32 @@
                 <img src="https://images.unsplash.com/photo-1445308394109-4ec2920981b1?auto=format&fit=crop&q=80&w=2000"
                     alt="Campamento scout" class="w-full h-full object-cover brightness-[0.7]" />
             </div>
-            <div class="relative z-20 text-center px-4 max-w-4xl mx-auto flex flex-col items-center py-20">
+            <div class="relative z-20 text-center px-4 max-w-5xl mx-auto flex flex-col items-center py-16 md:py-20">
                 <img src="public/Logo.jpg" alt="Logo Grupo Scout"
-                    class="w-40 h-40 md:w-56 md:h-56 rounded-full shadow-2xl border-4 border-white object-cover mb-8" />
-                <h1 class="text-5xl md:text-8xl font-black text-white mb-6 drop-shadow-2xl tracking-tighter">
-                    Grupo Scout <span class="text-celeste">Santa María 236</span>
+                    class="w-32 h-32 md:w-44 md:h-44 rounded-full shadow-2xl border-4 border-white object-cover mb-7" />
+                <h1 class="hero-title text-center text-5xl md:text-7xl lg:text-[6rem] font-black text-white mb-4 drop-shadow-2xl">
+                    <span class="block">Grupo Scout</span>
+                    <span class="mt-4 block text-celeste text-3xl md:text-5xl lg:text-[4rem] tracking-[0.14em] uppercase">236 Santa María</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-rose-50 mb-10 font-medium drop-shadow-lg max-w-3xl leading-relaxed">
+                <p class="text-base md:text-xl text-rose-50 mb-8 md:mb-10 font-medium drop-shadow-lg max-w-2xl leading-relaxed">
                     Un espacio para conocer nuestras actividades, ramas y aventuras.
                 </p>
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-3 w-full max-w-5xl">
-                    <button data-target="nosotros" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-celeste hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-4xl">
+                    <button data-target="nosotros" class="hero-cta-btn tab-btn bg-white/95 text-bordo hover:bg-celeste hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
                         <i data-lucide="heart" class="w-7 h-7"></i>
-                        <span class="font-black">Nosotros</span>
+                        <span class="font-black text-sm md:text-base">Nosotros</span>
                     </button>
-                    <button data-target="ramas" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-orange-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                    <button data-target="ramas" class="hero-cta-btn tab-btn bg-white/95 text-bordo hover:bg-orange-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
                         <i data-lucide="users" class="w-7 h-7"></i>
-                        <span class="font-black">Ramas</span>
+                        <span class="font-black text-sm md:text-base">Ramas</span>
                     </button>
-                    <button data-target="calendario" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-green-600 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                    <button data-target="calendario" class="hero-cta-btn tab-btn bg-white/95 text-bordo hover:bg-green-600 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
                         <i data-lucide="calendar" class="w-7 h-7"></i>
-                        <span class="font-black">Calendario</span>
+                        <span class="font-black text-sm md:text-base">Calendario</span>
                     </button>
-                    <button data-target="galeria" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-sky-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2">
+                    <button data-target="galeria" class="hero-cta-btn tab-btn bg-white/95 text-bordo hover:bg-sky-500 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
                         <i data-lucide="image" class="w-7 h-7"></i>
-                        <span class="font-black">Galería</span>
-                    </button>
-                    <button data-target="asistente" class="tab-btn bg-white/95 text-bordo rounded-2xl p-4 shadow-lg hover:bg-rose-600 hover:text-white transition-all hover:-translate-y-1 flex flex-col items-center gap-2 col-span-2 md:col-span-1">
-                        <i data-lucide="sparkles" class="w-7 h-7"></i>
-                        <span class="font-black">Asistente AI</span>
+                        <span class="font-black text-sm md:text-base">Galería</span>
                     </button>
                 </div>
             </div>
@@ -470,68 +888,55 @@
                     </div>
                 </div>
 
-                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Generado por JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- PESTAÑA ASISTENTE AI -->
-        <section id="asistente"
-            class="tab-content py-12 md:py-24 px-4 bg-stone-100 min-h-[calc(100vh-4rem)] relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-64 bg-bordo skew-y-3 origin-top-left -z-10"></div>
-            <div class="max-w-5xl mx-auto">
-                <div class="text-center mb-10">
-                    <h2
-                        class="text-4xl md:text-5xl font-black mb-4 text-white inline-flex items-center gap-4 justify-center">
-                        <i data-lucide="sparkles" class="text-celeste w-10 h-10"></i> Asistente Scout
-                    </h2>
-                    <div class="w-24 h-1.5 bg-celeste mx-auto mb-6 rounded-full"></div>
-                    <p class="text-lg text-rose-100 font-medium max-w-2xl mx-auto drop-shadow-md">
-                        ¿Necesitas ideas para la próxima reunión o tienes dudas sobre cabuyería? Pregúntale a nuestro
-                        Jefe Scout Virtual.
-                    </p>
-                </div>
-
-                <div
-                    class="max-w-4xl mx-auto h-[600px] flex flex-col bg-white rounded-3xl shadow-xl border border-stone-200 overflow-hidden">
-                    <div class="bg-bordoDark p-4 sm:p-6 text-white flex items-center gap-4 border-b-4 border-celeste">
-                        <div class="bg-white p-3 rounded-full shadow-lg">
-                            <i data-lucide="sparkles" class="text-celeste w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold">Jefe Scout AI</h3>
-                            <p class="text-rose-200 text-sm">Pregunta sobre juegos, nudos, campamentos y más.</p>
-                        </div>
-                    </div>
-
-                    <div id="chat-messages"
-                        class="flex-grow p-4 sm:p-6 overflow-y-auto bg-stone-50 flex flex-col gap-4">
-                        <!-- Mensaje inicial -->
-                        <div class="flex gap-3 justify-start">
-                            <div
-                                class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-rose-200">
-                                <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
-                            </div>
-                            <div
-                                class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-stone-200 text-stone-700 rounded-tl-sm">
-                                <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">¡Siempre Listo! ⛺
-                                    Soy tu Asistente Scout impulsado por IA. ¿Necesitas ideas para juegos de Manada,
-                                    cómo enseñar un nudo específico, o sugerencias para el menú de campamento?
-                                    ¡Pregúntame!</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <form id="chat-form" class="p-4 bg-white border-t border-stone-200 flex gap-2 sm:gap-4">
-                        <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí..."
-                            class="flex-grow p-3 sm:p-4 bg-stone-100 border border-transparent rounded-full focus:ring-2 focus:ring-celeste focus:bg-white outline-none transition-all text-stone-700"
-                            required>
-                        <button type="submit" id="chat-submit"
-                            class="bg-bordo hover:bg-bordoHover text-white p-3 sm:p-4 rounded-full transition-all disabled:opacity-50 flex items-center justify-center shadow-md flex-shrink-0 hover:shadow-lg transform active:scale-95">
-                            <i data-lucide="send" class="w-5 h-5"></i>
+                <div class="gallery-toolbar">
+                    <div class="gallery-toolbar-left">
+                        <button onclick="openModal('modal-galeria')" class="secondary-btn primary">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Nuevo
                         </button>
-                    </form>
+                        <button id="create-folder-btn" class="drive-action-btn">
+                            <i data-lucide="folder-plus" class="w-4 h-4"></i> Carpeta
+                        </button>
+                        <button class="drive-action-btn user-only" onclick="handleGalleryUpload()">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Subir archivo
+                        </button>                    </div>
+                    <div class="gallery-toolbar-right">
+                        <button class="drive-action-btn" id="gallery-order-btn">
+                            <i data-lucide="arrow-up-down" class="w-4 h-4"></i> Ordenar por: Fecha
+                        </button>
+                        <button class="drive-action-btn" id="gallery-view-btn">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Vista
+                        </button>
+                    </div>
+                </div>
+
+                <div class="gallery-filter-bar">
+                    <button class="gallery-filter-btn active" data-filter="all"><i data-lucide="folder-open" class="w-4 h-4"></i> Todos</button>
+                    <button class="gallery-filter-btn" data-filter="images"><i data-lucide="image" class="w-4 h-4"></i> Imágenes</button>
+                    <button class="gallery-filter-btn" data-filter="shared"><i data-lucide="users" class="w-4 h-4"></i> Compartidos</button>
+                    <button class="gallery-filter-btn" data-filter="recent"><i data-lucide="clock-3" class="w-4 h-4"></i> Recientes</button>
+                </div>
+
+                <div class="gallery-secondary-row">
+                    <div class="gallery-toolbar-left">
+                        <button class="toolbar-pill active"><i data-lucide="folder-open" class="w-4 h-4"></i> Mis archivos</button>
+                        <button class="toolbar-pill"><i data-lucide="star" class="w-4 h-4"></i> Destacados</button>
+                    </div>
+                    <div class="gallery-toolbar-right">
+                        <button class="secondary-btn"><i data-lucide="share-2" class="w-4 h-4"></i> Compartir</button>
+                        <button class="secondary-btn"><i data-lucide="download" class="w-4 h-4"></i> Descargar</button>
+                        <button class="secondary-btn admin-only"><i data-lucide="trash-2" class="w-4 h-4"></i> Eliminar</button>
+                    </div>
+                </div>
+
+                <div id="bulk-actions" class="bulk-actions">
+                    <span id="selected-count">0 seleccionadas</span>
+                    <button class="secondary-btn"><i data-lucide="download" class="w-4 h-4"></i> Descargar</button>
+                    <button class="secondary-btn"><i data-lucide="share-2" class="w-4 h-4"></i> Compartir</button>
+                    <button class="secondary-btn admin-only" id="bulk-delete-btn"><i data-lucide="trash-2" class="w-4 h-4"></i> Eliminar</button>
+                </div>
+
+                <div id="gallery-grid" class="drive-grid">
+                    <!-- Generado por JS -->
                 </div>
             </div>
         </section>
@@ -568,15 +973,15 @@
                     </li>
                     <li class="flex items-center gap-2">
                         <div class="w-3 h-3 rounded-full bg-yellow-400"></div> <span
-                            class="text-white font-bold w-24">Manada:</span> Siempre Mejor
+                            class="text-white font-bold w-24">Manada:</span> Siempre Mejor/es
                     </li>
                     <li class="flex items-center gap-2">
                         <div class="w-3 h-3 rounded-full bg-green-600"></div> <span
-                            class="text-white font-bold w-24">Unidad:</span> Siempre Listos
+                            class="text-white font-bold w-24">Unidad:</span> Siempre Listos/as
                     </li>
                     <li class="flex items-center gap-2">
                         <div class="w-3 h-3 rounded-full bg-celeste"></div> <span
-                            class="text-white font-bold w-24">Caminantes:</span> Siempre Adelante
+                            class="text-white font-bold w-24">Caminantes:</span> Siempre Listos/as
                     </li>
                     <li class="flex items-center gap-2">
                         <div class="w-3 h-3 rounded-full bg-red-600"></div> <span
@@ -667,6 +1072,83 @@
         </div>
     </div>
 
+    <div id="modal-carpeta"
+        class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-stone-50">
+                <h3 class="text-lg font-bold text-bordo">Crear nueva carpeta</h3>
+                <button onclick="closeModal('modal-carpeta')"
+                    class="text-stone-400 hover:text-bordo transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-5">
+                <form id="form-folder" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Nombre de la carpeta</label>
+                        <input type="text" id="folder-name" required
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all"
+                            placeholder="Ej: Campamento 2025">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-celeste text-white rounded-xl font-bold hover:bg-celesteHover transition-colors shadow-lg mt-6">Crear carpeta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-upload"
+        class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-stone-200">
+            <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-stone-50">
+                <h3 class="text-lg font-bold text-bordo">Subir archivo</h3>
+                <button onclick="closeModal('modal-upload')"
+                    class="text-stone-400 hover:text-bordo transition-colors"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-5">
+                <form id="form-upload" class="space-y-4">
+                    <div class="border-2 border-dashed border-stone-300 rounded-2xl p-6 text-center hover:bg-stone-50 transition-colors cursor-pointer relative bg-stone-50">
+                        <input type="file" id="upload-file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.csv,.rar" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" required />
+                        <div id="upload-preview" class="hidden relative h-32 w-full rounded-xl overflow-hidden shadow-inner">
+                            <img src="" alt="Preview del archivo" class="w-full h-full object-cover" />
+                        </div>
+                        <div id="upload-placeholder" class="flex flex-col items-center text-stone-500">
+                            <i data-lucide="upload-cloud" class="w-12 h-12 mb-2 text-celeste"></i>
+                            <p class="font-bold text-stone-700">Haz clic para seleccionar archivos</p>
+                            <p class="text-xs mt-1">Fotos, PDFs, documentos y más</p>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Nombre del archivo</label>
+                        <input type="text" id="upload-name" required
+                            class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all"
+                            placeholder="Ej: Matriz de inscripción">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">Carpeta</label>
+                        <select id="upload-folder" class="w-full p-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-celeste outline-none transition-all font-medium">
+                            <option value="">Raíz / Mis archivos</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-3 bg-bordo text-white rounded-xl font-bold hover:bg-bordoHover transition-colors shadow-lg mt-6">Guardar archivo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-preview" class="image-preview-modal" aria-modal="true" role="dialog">
+        <div class="image-preview-panel">
+            <div class="image-preview-header">
+                <div id="preview-title" class="image-preview-title">Nombre de la foto</div>
+                <button type="button" class="image-preview-close" onclick="closeModal('modal-preview')" aria-label="Cerrar vista completa">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="image-preview-content">
+                <img id="preview-image" src="" alt="Vista previa completa" />
+            </div>
+        </div>
+    </div>
+
     <div id="modal-usuario"
         class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black bg-opacity-60 backdrop-blur-sm transition-opacity">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-stone-200">
@@ -744,26 +1226,59 @@
 
         // 2. MODALES
         function openModal(id) {
-            if (id === 'modal-galeria' && !currentUser) {
+            if ((id === 'modal-galeria' || id === 'modal-calendario' || id === 'modal-upload' || id === 'modal-carpeta') && !currentUser) {
                 authMode = 'login';
                 updateAuthModal();
-                document.getElementById('auth-message').innerText = 'Inicia sesión para publicar una foto.';
+                document.getElementById('auth-message').innerText = id === 'modal-galeria'
+                    ? 'Inicia sesión para publicar una foto.'
+                    : id === 'modal-upload'
+                        ? 'Inicia sesión para subir archivos.'
+                        : id === 'modal-carpeta'
+                            ? 'Inicia sesión para crear carpetas.'
+                            : 'Inicia sesión para añadir una fecha.';
                 document.getElementById('auth-message').className = 'text-sm font-bold text-bordo';
                 openModal('modal-usuario');
                 return;
             }
-            document.getElementById(id).classList.remove('hidden');
-            document.getElementById(id).classList.add('flex');
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            modal.classList.add('visible');
+            if (id === 'modal-upload') {
+                populateUploadFolderOptions();
+            }
             lucide.createIcons();
         }
         function closeModal(id) {
-            document.getElementById(id).classList.add('hidden');
-            document.getElementById(id).classList.remove('flex');
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.classList.remove('visible');
         }
 
         // 2.1. CUENTAS LOCALES (demostración sin servidor)
         let authMode = 'login';
         let currentUser = JSON.parse(localStorage.getItem('scoutCurrentUser') || 'null');
+        const adminAccount = {
+            name: 'Jefe de grupo',
+            email: 'jefe@scout236.com',
+            password: '236Santamaria',
+            isAdmin: true
+        };
+        const storedUsers = JSON.parse(localStorage.getItem('scoutUsers') || '[]');
+        const adminIndex = storedUsers.findIndex(user => user.email === adminAccount.email);
+        if (adminIndex === -1) {
+            storedUsers.push(adminAccount);
+        } else {
+            storedUsers[adminIndex] = adminAccount;
+        }
+        localStorage.setItem('scoutUsers', JSON.stringify(storedUsers));
+        if (currentUser && currentUser.email === adminAccount.email) {
+            currentUser = { name: adminAccount.name, email: adminAccount.email, isAdmin: true };
+            localStorage.setItem('scoutCurrentUser', JSON.stringify(currentUser));
+        }
 
         function updateAuthModal() {
             const registering = authMode === 'register';
@@ -781,17 +1296,38 @@
             updateAuthModal();
         }
 
+        function isGalleryAdmin() {
+            return Boolean(currentUser && currentUser.isAdmin);
+        }
+
+        function updateGalleryPermissions() {
+            const allowAdminActions = isGalleryAdmin();
+            document.querySelectorAll('.admin-only').forEach(element => {
+                element.classList.toggle('visible', allowAdminActions);
+            });
+            document.querySelectorAll('.user-only').forEach(element => {
+                element.style.display = 'inline-flex';
+            });
+
+            const bulkDeleteBtn = document.getElementById('bulk-delete-btn');
+            if (bulkDeleteBtn) {
+                bulkDeleteBtn.style.display = allowAdminActions ? 'inline-flex' : 'none';
+            }
+        }
+
         function showAccountStatus() {
-            const status = document.getElementById('account-status');
-            const button = document.getElementById('account-button');
+            const statuses = [document.getElementById('account-status')].filter(Boolean);
+            const buttons = [document.getElementById('account-button')].filter(Boolean);
             if (currentUser) {
-                status.innerText = `Hola, ${currentUser.name}`;
-                button.innerHTML = '<i data-lucide="log-out" class="w-5 h-5 mr-2"></i> Cerrar sesión';
+                statuses.forEach(status => status.innerText = `Hola, ${currentUser.name}`);
+                buttons.forEach(button => button.innerHTML = '<i data-lucide="log-out" class="w-5 h-5 mr-2"></i> Cerrar sesión');
             } else {
-                status.innerText = '';
-                button.innerHTML = '<i data-lucide="user" class="w-5 h-5 mr-2"></i> Iniciar sesión';
+                statuses.forEach(status => status.innerText = '');
+                buttons.forEach(button => button.innerHTML = '<i data-lucide="user" class="w-5 h-5 mr-2"></i> Iniciar sesión');
             }
             lucide.createIcons();
+            updateGalleryPermissions();
+            renderGallery();
         }
 
         function handleAccountAction() {
@@ -804,6 +1340,30 @@
             authMode = 'login';
             updateAuthModal();
             openModal('modal-usuario');
+        }
+
+        function handleGalleryUpload() {
+            if (!currentUser) {
+                authMode = 'login';
+                updateAuthModal();
+                document.getElementById('auth-message').innerText = 'Inicia sesión para subir archivos.';
+                document.getElementById('auth-message').className = 'text-sm font-bold text-bordo';
+                openModal('modal-usuario');
+                return;
+            }
+            openModal('modal-upload');
+        }
+
+        function populateUploadFolderOptions() {
+            const select = document.getElementById('upload-folder');
+            if (!select) return;
+
+            const folderOptions = folders.map(folder => `<option value="${folder.id}">${folder.title}</option>`).join('');
+            select.innerHTML = `<option value="">Raíz / Mis archivos</option>${folderOptions}`;
+
+            if (currentFolderId) {
+                select.value = currentFolderId;
+            }
         }
 
         document.getElementById('form-auth').addEventListener('submit', (e) => {
@@ -822,7 +1382,7 @@
                 const user = { name: document.getElementById('auth-name').value.trim(), email, password };
                 users.push(user);
                 localStorage.setItem('scoutUsers', JSON.stringify(users));
-                currentUser = { name: user.name, email: user.email };
+                currentUser = { name: user.name, email: user.email, isAdmin: false };
             } else {
                 const user = users.find(item => item.email === email && item.password === password);
                 if (!user) {
@@ -830,7 +1390,7 @@
                     message.className = 'text-sm font-bold text-red-600';
                     return;
                 }
-                currentUser = { name: user.name, email: user.email };
+                currentUser = { name: user.name, email: user.email, isAdmin: user.isAdmin === true };
             }
 
             localStorage.setItem('scoutCurrentUser', JSON.stringify(currentUser));
@@ -889,6 +1449,11 @@
 
         document.getElementById('form-event').addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!currentUser) {
+                closeModal('modal-calendario');
+                openModal('modal-calendario');
+                return;
+            }
             events.push({
                 id: Date.now(),
                 title: document.getElementById('ev-title').value,
@@ -902,22 +1467,353 @@
 
         // 4. GALERÍA
         let photos = [
-            { id: 1, url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=800', title: 'Fogón de cierre 2025' },
-            { id: 2, url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=800', title: 'Caminata en las sierras' }
+            { id: 1, url: 'https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&q=80&w=800', title: 'Fogón de cierre 2025', date: '13 Ago', size: '2.4 MB', type: 'image', shared: true, folderId: null },
+            { id: 2, url: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&q=80&w=800', title: 'Caminata en las sierras', date: '08 Ago', size: '1.8 MB', type: 'image', shared: false, folderId: null },
+            { id: 3, url: 'https://images.unsplash.com/photo-1533588147895-c15c829e0617?auto=format&fit=crop&q=80&w=800', title: 'Armado de carpas', date: '02 Ago', size: '3.1 MB', type: 'image', shared: true, folderId: null },
+            { id: 4, url: 'https://images.unsplash.com/photo-1517486808906-6ca8b3d59d97?auto=format&fit=crop&q=80&w=800', title: 'Juegos de cooperación', date: '27 Jul', size: '2.7 MB', type: 'image', shared: false, folderId: null },
+            { id: 5, url: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800', title: 'Taller de manualidades', date: '21 Jul', size: '1.9 MB', type: 'image', shared: true, folderId: null }
         ];
+        let folders = [];
+        let currentFolderId = null;
+
+        let galleryFilter = 'all';
+        let galleryView = 'grid';
+        let gallerySort = 'date';
+        let selectedPhotoIds = new Set();
+
+        function getVisiblePhotos() {
+            let items = photos.filter(item => item.folderId === currentFolderId || (currentFolderId === null && item.folderId === null));
+
+            if (galleryFilter === 'images') {
+                items = items.filter(item => item.type === 'image');
+            }
+            if (galleryFilter === 'shared') {
+                items = items.filter(item => item.shared);
+            }
+            if (galleryFilter === 'recent') {
+                items = items.sort((a, b) => b.id - a.id);
+            }
+
+            if (gallerySort === 'name') {
+                items = items.sort((a, b) => a.title.localeCompare(b.title));
+            } else if (gallerySort === 'date') {
+                items = items.sort((a, b) => Number(b.id) - Number(a.id));
+            }
+
+            return items;
+        }
+
+        function getGalleryItems() {
+            const items = getVisiblePhotos();
+            if (currentFolderId === null && galleryFilter === 'all') {
+                return [...folders, ...items];
+            }
+            return items;
+        }
+
+        function updateBulkActions() {
+            const bulk = document.getElementById('bulk-actions');
+            const count = selectedPhotoIds.size;
+            const countLabel = document.getElementById('selected-count');
+
+            if (!bulk || !countLabel) return;
+
+            bulk.classList.toggle('visible', count > 0);
+            countLabel.textContent = count === 1 ? '1 seleccionada' : `${count} seleccionadas`;
+        }
+
+        function togglePhotoSelection(photoId) {
+            if (selectedPhotoIds.has(photoId)) {
+                selectedPhotoIds.delete(photoId);
+            } else {
+                selectedPhotoIds.add(photoId);
+            }
+            updateBulkActions();
+            renderGallery();
+        }
+
+        function openFullImage(photoId) {
+            const photo = photos.find(item => item.id === photoId);
+            if (!photo) return;
+
+            const preview = document.getElementById('modal-preview');
+            const image = document.getElementById('preview-image');
+            const title = document.getElementById('preview-title');
+
+            image.src = photo.url;
+            image.alt = photo.title;
+            title.textContent = photo.title;
+            preview.classList.add('visible');
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+        }
+
+        function createFolder(name) {
+            const cleanName = (name || '').trim();
+            if (!cleanName) return;
+
+            const folder = {
+                id: `folder-${Date.now()}`,
+                type: 'folder',
+                title: cleanName,
+                date: 'Ahora',
+                size: '0 archivos',
+                createdAt: Date.now()
+            };
+
+            folders.unshift(folder);
+            renderGallery();
+        }
+
+        function openFolder(folderId) {
+            currentFolderId = folderId;
+            renderGallery();
+        }
+
+        function closeCurrentFolder() {
+            currentFolderId = null;
+            renderGallery();
+        }
+
+        function getFileType(fileName) {
+            const ext = (fileName || '').split('.').pop()?.toLowerCase();
+            if (!ext) return 'file';
+            if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'].includes(ext)) return 'image';
+            if (['pdf'].includes(ext)) return 'pdf';
+            if (['doc', 'docx'].includes(ext)) return 'document';
+            if (['xls', 'xlsx', 'csv'].includes(ext)) return 'spreadsheet';
+            if (['ppt', 'pptx'].includes(ext)) return 'presentation';
+            if (['zip', 'rar', '7z'].includes(ext)) return 'archive';
+            return 'file';
+        }
+
+        function handleUploadPreview() {
+            const fileInput = document.getElementById('upload-file');
+            const preview = document.getElementById('upload-preview');
+            const placeholder = document.getElementById('upload-placeholder');
+            const file = fileInput.files[0];
+            const nameInput = document.getElementById('upload-name');
+
+            if (!file) return;
+
+            if (file.type.startsWith('image/')) {
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                preview.querySelector('img').src = URL.createObjectURL(file);
+            } else {
+                preview.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            }
+
+            if (!nameInput.value.trim()) {
+                nameInput.value = file.name.split('.').slice(0, -1).join('.') || file.name;
+            }
+        }
 
         function renderGallery() {
             const grid = document.getElementById('gallery-grid');
-            grid.innerHTML = photos.map(item => `
-                <div class="group relative rounded-3xl overflow-hidden shadow-lg aspect-square bg-stone-200 border border-stone-200">
-                    <img src="${item.url}" alt="${item.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                    <div class="absolute inset-0 bg-gradient-to-t from-bordoDark/90 via-bordoDark/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                        <div class="p-6 text-white w-full">
-                            <h4 class="text-xl font-bold border-l-4 border-celeste pl-3">${item.title}</h4>
-                        </div>
+            const items = getGalleryItems();
+            const canDelete = isGalleryAdmin();
+            grid.classList.toggle('list-view', galleryView === 'list');
+
+            let html = '';
+
+            if (currentFolderId !== null) {
+                const folder = folders.find(item => item.id === currentFolderId);
+                const folderName = folder ? folder.title : 'Carpeta';
+                html += `
+                    <div class="flex items-center gap-3 mb-4">
+                        <button type="button" class="secondary-btn" onclick="closeCurrentFolder()"><i data-lucide="arrow-left" class="w-4 h-4"></i> Volver</button>
+                        <span class="text-lg font-black text-bordo">${folderName}</span>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }
+
+            html += items.map(item => {
+                if (item.type === 'folder') {
+                    return `
+                        <article class="drive-card drive-folder ${galleryView === 'list' ? 'list-view-card' : ''}" data-id="${item.id}" data-folder="true">
+                            <div class="folder-thumb" onclick="openFolder('${item.id}')">
+                                <i data-lucide="folder" class="w-12 h-12"></i>
+                            </div>
+                            <div class="drive-meta">
+                                <div class="drive-name-wrap">
+                                    <div class="drive-name">${item.title}</div>
+                                    <div class="drive-sub">${item.date} · ${item.size}</div>
+                                </div>
+                                <button type="button" class="drive-more" title="Más opciones" aria-label="Más opciones para ${item.title}">
+                                    <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </article>
+                    `;
+                }
+
+                const selected = selectedPhotoIds.has(item.id);
+                const cardClass = `drive-card ${galleryView === 'list' ? 'list-view-card' : ''} ${selected ? 'selected' : ''}`;
+
+                return `
+                    <article class="${cardClass}" data-id="${item.id}">
+                        <div class="drive-select" data-select-id="${item.id}" aria-label="Seleccionar ${item.title}"></div>
+                        <div class="drive-thumb">
+                            ${item.type === 'image' ? `<img src="${item.url}" alt="${item.title}" />` : `
+                                <div class="folder-thumb" style="background: linear-gradient(135deg, rgba(17,24,39,0.06), rgba(148,163,184,0.18)); color: #334155;">
+                                    <i data-lucide="file-text" class="w-12 h-12"></i>
+                                </div>
+                            `}
+                            <div class="drive-overlay"></div>
+                            <div class="drive-actions">
+                                ${item.type === 'image' ? `
+                                    <button type="button" class="drive-btn preview-btn" data-photo-id="${item.id}" title="Abrir en pantalla completa" aria-label="Abrir ${item.title} en pantalla completa">
+                                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                                    </button>
+                                ` : `
+                                    <button type="button" class="drive-btn" title="Descargar" aria-label="Descargar ${item.title}">
+                                        <i data-lucide="download" class="w-4 h-4"></i>
+                                    </button>
+                                `}
+                                ${canDelete ? `
+                                    <button type="button" class="drive-btn" title="Eliminar" aria-label="Eliminar ${item.title}" onclick="deletePhoto(${item.id})">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <span class="drive-badge">${item.type === 'image' ? 'Foto' : item.type === 'pdf' ? 'PDF' : item.type === 'document' ? 'DOC' : item.type === 'spreadsheet' ? 'XLS' : item.type === 'presentation' ? 'PPT' : 'FILE'}</span>
+                        </div>
+                        <div class="drive-meta">
+                            <div class="drive-name-wrap">
+                                <div class="drive-name">${item.title}</div>
+                                <div class="drive-sub">${item.date} · ${item.size}</div>
+                            </div>
+                            <button type="button" class="drive-more" title="Más opciones" aria-label="Más opciones para ${item.title}">
+                                <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            grid.innerHTML = html;
+
+            grid.querySelectorAll('.preview-btn').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    openFullImage(Number(button.dataset.photoId));
+                });
+            });
+
+            grid.querySelectorAll('.drive-select').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    const id = Number(button.dataset.selectId);
+                    togglePhotoSelection(id);
+                });
+            });
+
+            grid.querySelectorAll('.drive-card').forEach(card => {
+                if (card.dataset.folder === 'true') return;
+                card.addEventListener('click', (event) => {
+                    if (event.target.closest('.drive-btn') || event.target.closest('.drive-more') || event.target.closest('.drive-select')) {
+                        return;
+                    }
+                    const id = Number(card.dataset.id);
+                    togglePhotoSelection(id);
+                });
+            });
+
+            updateGalleryPermissions();
+            lucide.createIcons();
+        }
+
+        function deletePhoto(photoId) {
+            if (!isGalleryAdmin()) {
+                return;
+            }
+            photos = photos.filter(photo => photo.id !== photoId);
+            selectedPhotoIds.delete(photoId);
+            updateBulkActions();
+            renderGallery();
+        }
+
+        function bindGalleryControls() {
+            document.querySelectorAll('.gallery-filter-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    galleryFilter = button.dataset.filter;
+                    document.querySelectorAll('.gallery-filter-btn').forEach(btn => btn.classList.toggle('active', btn === button));
+                    renderGallery();
+                });
+            });
+
+            document.getElementById('gallery-view-btn')?.addEventListener('click', () => {
+                galleryView = galleryView === 'grid' ? 'list' : 'grid';
+                const icon = document.getElementById('gallery-view-btn').querySelector('svg');
+                icon.setAttribute('data-lucide', galleryView === 'grid' ? 'layout-grid' : 'list');
+                lucide.createIcons();
+                renderGallery();
+            });
+
+            document.getElementById('gallery-order-btn')?.addEventListener('click', () => {
+                gallerySort = gallerySort === 'date' ? 'name' : 'date';
+                const btn = document.getElementById('gallery-order-btn');
+                btn.innerHTML = `<i data-lucide="${gallerySort === 'date' ? 'arrow-up-down' : 'sort-alpha-down'}" class="w-4 h-4"></i> Ordenar por: ${gallerySort === 'date' ? 'Fecha' : 'Nombre'}`;
+                lucide.createIcons();
+                renderGallery();
+            });
+
+            document.getElementById('create-folder-btn')?.addEventListener('click', () => {
+                if (!currentUser) {
+                    openModal('modal-usuario');
+                    return;
+                }
+                openModal('modal-carpeta');
+            });
+
+            document.getElementById('form-folder')?.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const input = document.getElementById('folder-name');
+                const name = input.value.trim();
+                if (!name) return;
+                createFolder(name);
+                input.value = '';
+                closeModal('modal-carpeta');
+                populateUploadFolderOptions();
+            });
+
+            document.getElementById('upload-file')?.addEventListener('change', handleUploadPreview);
+
+            document.getElementById('form-upload')?.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const fileInput = document.getElementById('upload-file');
+                const file = fileInput?.files?.[0];
+                if (!file || !currentUser) {
+                    openModal('modal-usuario');
+                    return;
+                }
+
+                const uploadName = document.getElementById('upload-name').value.trim() || file.name;
+                const folderId = document.getElementById('upload-folder').value || null;
+                const fileType = getFileType(file.name);
+                const item = {
+                    id: Date.now(),
+                    title: uploadName,
+                    date: 'Ahora',
+                    size: `${(file.size / 1024 / 1024).toFixed(1)} MB`,
+                    type: fileType,
+                    shared: false,
+                    folderId: folderId === '' ? null : folderId,
+                    url: fileType === 'image' ? URL.createObjectURL(file) : '',
+                    uploadedBy: currentUser.name
+                };
+
+                photos.push(item);
+                fileInput.value = '';
+                document.getElementById('upload-name').value = '';
+                document.getElementById('upload-preview').classList.add('hidden');
+                document.getElementById('upload-placeholder').classList.remove('hidden');
+                closeModal('modal-upload');
+                populateUploadFolderOptions();
+                renderGallery();
+            });
         }
 
         // Preview de la imagen
@@ -938,7 +1834,12 @@
                 photos.unshift({
                     id: Date.now(),
                     url: tempPhotoUrl,
-                    title: document.getElementById('ph-title').value
+                    title: document.getElementById('ph-title').value,
+                    date: 'Ahora',
+                    size: '0.0 MB',
+                    type: 'image',
+                    shared: false,
+                    folderId: null
                 });
                 closeModal('modal-galeria');
                 e.target.reset();
@@ -949,113 +1850,13 @@
             }
         });
 
-        // 5. ASISTENTE AI (GEMINI)
-        const chatForm = document.getElementById('chat-form');
-        const chatInput = document.getElementById('chat-input');
-        const chatMessages = document.getElementById('chat-messages');
-        const chatSubmit = document.getElementById('chat-submit');
-        let chatHistory = []; // Para mandar a la API si se quisiera historial, aca solo enviamos actual
-
-        chatForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const text = chatInput.value.trim();
-            if (!text) return;
-
-            // Mostrar user msg
-            chatMessages.innerHTML += `
-                <div class="flex gap-3 justify-end">
-                    <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-celeste text-white rounded-tr-sm">
-                        <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">${text}</p>
-                    </div>
-                    <div class="w-8 h-8 rounded-full bg-sky-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-sky-200">
-                        <i data-lucide="user" class="text-celeste w-4 h-4"></i>
-                    </div>
-                </div>
-            `;
-
-            chatInput.value = '';
-            chatInput.disabled = true;
-            chatSubmit.disabled = true;
-            lucide.createIcons();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            // Mostrar loader
-            const loaderId = 'loader-' + Date.now();
-            chatMessages.innerHTML += `
-                <div id="${loaderId}" class="flex gap-3 justify-start">
-                    <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 shadow-sm border border-rose-200">
-                        <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
-                    </div>
-                    <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm p-4 shadow-sm flex items-center gap-2 h-[56px]">
-                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
-                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
-                        <div class="w-2 h-2 bg-celeste rounded-full loader-dot"></div>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            try {
-                const systemPrompt = "Actúa como un Jefe Scout experto. Tu objetivo es ayudar con ideas de actividades, juegos por ramas, técnicas de campismo y consejos. Usa terminología scout.";
-                const apiKey = ""; // Canvas inyectará la API Key si está disponible. De lo contrario, dejar vacío.
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-                const payload = {
-                    contents: [{ role: 'user', parts: [{ text: text }] }],
-                    systemInstruction: { parts: [{ text: systemPrompt }] }
-                };
-
-                const response = await fetch(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) throw new Error("API falló");
-
-                const result = await response.json();
-                const botText = result.candidates[0].content.parts[0].text;
-
-                document.getElementById(loaderId).remove();
-
-                chatMessages.innerHTML += `
-                    <div class="flex gap-3 justify-start">
-                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-rose-200">
-                            <i data-lucide="bot" class="text-bordo w-4 h-4"></i>
-                        </div>
-                        <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-stone-200 text-stone-700 rounded-tl-sm">
-                            <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">${botText}</p>
-                        </div>
-                    </div>
-                `;
-            } catch (error) {
-                console.error(error);
-                document.getElementById(loaderId).remove();
-                chatMessages.innerHTML += `
-                    <div class="flex gap-3 justify-start">
-                        <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-1 shadow-sm border border-red-200">
-                            <i data-lucide="bot" class="text-red-700 w-4 h-4"></i>
-                        </div>
-                        <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl p-4 shadow-sm bg-white border border-red-200 text-red-700 rounded-tl-sm">
-                            <p class="whitespace-pre-wrap text-sm sm:text-base leading-relaxed">Lo siento, parece que hay tormenta y perdimos la conexión de radio. Intenta preguntar de nuevo.</p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            chatInput.disabled = false;
-            chatSubmit.disabled = false;
-            chatInput.focus();
-            lucide.createIcons();
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        });
-
         // Inicializar componentes
+        bindGalleryControls();
         renderCalendar();
         renderGallery();
+        updateBulkActions();
         showAccountStatus();
     </script>
 </body>
-
 </html>
+
